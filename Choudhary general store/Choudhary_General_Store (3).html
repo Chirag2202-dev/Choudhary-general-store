@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choudhary General Store</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#16834b;
+  --dark:#105c37;
+  --light:#eaf7ef;
+  --text:#202b24;
+  --muted:#68756c;
+  --border:#e7eee9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fbfdfb}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+.topbar{background:var(--dark);color:white;text-align:center;padding:9px;font-size:13px;font-weight:800}
+header{position:sticky;top:0;background:white;z-index:20;border-bottom:1px solid var(--border)}
+.navbar{max-width:1400px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:Outfit;font-weight:800;font-size:21px;color:var(--dark)}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:22px;font-size:14px;font-weight:700}
+.nav-links a:hover{color:var(--green)}
+.btn{display:inline-block;padding:11px 17px;border:0;border-radius:10px;font-size:14px;font-weight:800}
+.green{background:var(--green);color:white}
+.green:hover{background:var(--dark)}
+.menu-btn{display:none;padding:8px 12px;border:0;border-radius:8px;background:var(--light);font-size:20px}
+
+.hero{max-width:1400px;margin:25px auto;padding:0 20px}
+.hero-box{min-height:390px;border-radius:24px;display:flex;align-items:center;padding:45px;color:white;background:linear-gradient(90deg,rgba(8,45,25,.9),rgba(8,45,25,.2)),url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1500&q=80') center/cover}
+.hero-content{max-width:550px}
+.tag{display:inline-block;background:#ffffff2b;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:17px}
+.hero h1{font-family:Outfit;font-size:clamp(35px,5vw,58px);line-height:1.08;margin-bottom:15px}
+.hero p{line-height:1.7;margin-bottom:22px;color:#edf7ef}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.white{background:white;color:var(--dark)}
+
+.benefits{max-width:1360px;margin:0 auto 35px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.benefit{padding:20px;background:white;border:1px solid var(--border);border-radius:14px;text-align:center}
+.benefit h3{font-size:15px;margin-bottom:5px}
+.benefit p{font-size:13px;color:var(--muted)}
+
+.section{max-width:1400px;margin:auto;padding:45px 20px}
+.heading{margin-bottom:24px}
+.heading h2{font-family:Outfit;font-size:30px;margin-bottom:7px}
+.heading p{font-size:14px;color:var(--muted)}
+.shop-count{font-size:13px;color:var(--green);font-weight:800;margin-top:8px}
+
+.category-list{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.category-btn{border:1px solid var(--border);background:white;padding:10px 15px;border-radius:25px;font-weight:700;font-size:13px}
+.category-btn.active,.category-btn:hover{background:var(--green);color:white;border-color:var(--green)}
+
+.shop-tools{display:flex;gap:10px;margin-bottom:22px}
+.search{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--border);border-radius:10px;font:inherit}
+.sort{padding:12px;border:1px solid var(--border);border-radius:10px;background:white;font:inherit}
+
+/* TEN PRODUCTS PER ROW ON LARGE SCREENS */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:10px;
+}
+.product-card{background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.2s;min-width:0}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0000000c}
+.product-card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--light);display:block}
+.product-info{padding:9px}
+.product-info h3{font-size:12px;line-height:1.35;margin-bottom:5px;min-height:32px}
+.product-info p{font-size:10px;color:var(--muted);margin-bottom:8px}
+.price{font-size:10px;font-weight:800;color:var(--dark);display:block;margin-bottom:7px}
+.add-btn{width:100%;background:var(--light);color:var(--dark);border:1px solid #cde9d5;border-radius:7px;padding:7px 4px;font-size:11px;font-weight:800}
+.add-btn:hover{background:var(--green);color:white}
+.empty{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
+
+.load-wrap{text-align:center;margin-top:28px}
+.load-btn{background:var(--green);color:white;border:0;border-radius:10px;padding:13px 28px;font-weight:800;font-size:14px}
+.load-btn:hover{background:var(--dark)}
+.load-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.services-section{background:#f0f8f2;padding:50px 0}
+.services-inner{max-width:1400px;margin:auto;padding:0 20px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service-card{display:flex;align-items:center;gap:13px;padding:13px;background:white;border:1px solid var(--border);border-radius:15px}
+.service-card img{width:72px;height:72px;object-fit:cover;border-radius:11px;flex-shrink:0}
+.service-card h3{font-size:14px;margin-bottom:5px}
+.service-card p{font-size:12px;line-height:1.5;color:var(--muted)}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.about-grid img{width:100%;height:290px;object-fit:cover;border-radius:18px}
+.about-grid p{font-size:14px;line-height:1.8;color:var(--muted);margin:12px 0 20px}
+.contact-section{background:#f0f8f2}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.contact-card{padding:22px;background:white;border:1px solid var(--border);border-radius:14px}
+.contact-card h3{font-size:16px;margin-bottom:10px}
+.contact-card p{font-size:14px;line-height:1.8;color:var(--muted)}
+.contact-card a{color:var(--green);font-weight:800}
+
+footer{background:#103b27;color:white;text-align:center;padding:30px 15px}
+footer p{font-size:13px;color:#d4e7da;line-height:1.8}
+.cart-bar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(94%,600px);background:var(--dark);color:white;padding:13px 15px;border-radius:14px;z-index:30;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 5px 25px #0003}
+.cart-bar button{background:white;color:var(--dark);border:0;border-radius:9px;padding:11px 14px;font-weight:800}
+.cart-details{font-size:13px}
+.whatsapp-float{position:fixed;right:18px;bottom:20px;width:50px;height:50px;border-radius:50%;background:#20bd5a;color:white;display:grid;place-items:center;font-size:24px;z-index:25;box-shadow:0 4px 15px #0003}
+
+@media(max-width:1100px){
+ .product-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .navbar{padding:13px 15px}
+ .logo{font-size:17px}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:20px;flex-direction:column;border-bottom:1px solid var(--border)}
+ .nav-links.show{display:flex}
+ .hero{padding:0 12px;margin:13px auto}
+ .hero-box{min-height:350px;padding:25px 20px}
+ .benefits{grid-template-columns:1fr;padding:0 14px}
+ .section{padding:35px 14px}
+ .heading h2{font-size:26px}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .product-card img{aspect-ratio:1.15/1}
+ .product-info{padding:10px}
+ .product-info h3{font-size:13px}
+ .services-grid{grid-template-columns:1fr}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .about-grid img{height:220px}
+ .shop-tools{flex-wrap:wrap}
+ .search{width:100%;flex-basis:100%}
+ .cart-bar{bottom:10px}
+ .whatsapp-float{bottom:82px}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">🛍️ Welcome to Choudhary General Store — Your Neighbourhood Store!</div>
+
+<header>
+<nav class="navbar">
+<a href="#home" class="logo">Choudhary <span>General Store</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a><a href="#shop">Shop</a><a href="#services">Other Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div>
+<a href="tel:+919799894532" class="btn green">Call Us</a>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-box">
+<div class="hero-content">
+<span class="tag">YOUR TRUSTED NEIGHBOURHOOD STORE</span>
+<h1>Everything You Need, All in One Place.</h1>
+<p>Discover everyday groceries, snacks, beverages, household essentials and much more.</p>
+<div class="hero-buttons">
+<a href="#shop" class="btn green">Explore Products</a>
+<a href="https://wa.me/919799894532" target="_blank" class="btn white">WhatsApp Us</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="benefits">
+<div class="benefit"><h3>Everyday Essentials</h3><p>Daily-use products in one place.</p></div>
+<div class="benefit"><h3>Easy Ordering</h3><p>Send your shopping list on WhatsApp.</p></div>
+<div class="benefit"><h3>Friendly Service</h3><p>Here for your everyday needs.</p></div>
+</section>
+
+<section class="section" id="shop">
+<div class="heading">
+<h2>Shop Our Products</h2>
+<p>Find products, add them to your list and order through WhatsApp.</p>
+<div class="shop-count" id="shopCount"></div>
+</div>
+<div class="category-list" id="categoryList"></div>
+<div class="shop-tools">
+<input class="search" id="searchInput" type="search" placeholder="🔍 Search products..." oninput="renderProducts(true)">
+<select class="sort" id="sortSelect" onchange="renderProducts(true)">
+<option value="default">Sort: Default</option>
+<option value="az">Name: A to Z</option>
+<option value="za">Name: Z to A</option>
+</select>
+</div>
+<div class="product-grid" id="productGrid"></div>
+<div class="load-wrap">
+<button class="load-btn" id="loadMore" onclick="loadMore()">Load More Products</button>
+</div>
+</section>
+
+<section class="services-section" id="services">
+<div class="services-inner">
+<div class="heading"><h2>Other Services</h2><p>More than just a general store!</p></div>
+<div class="services-grid">
+<div class="service-card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=250&q=80" alt="Agriculture"><div><h3>Agriculture Support</h3><p>Modern farming machines and equipment.</p></div></div>
+<div class="service-card"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=250&q=80" alt="Automobile"><div><h3>Automobile Support</h3><p>Automobile-related essentials and support.</p></div></div>
+<div class="service-card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=250&q=80" alt="Mobile"><div><h3>Mobile Accessories</h3><p>Useful mobile accessories and essentials.</p></div></div>
+<div class="service-card"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=250&q=80" alt="Stationery"><div><h3>Stationery Services</h3><p>School and office stationery items.</p></div></div>
+<div class="service-card"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=250&q=80" alt="Household"><div><h3>Household Essentials</h3><p>Everyday household products.</p></div></div>
+<div class="service-card"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=250&q=80" alt="Farming"><div><h3>Farming Essentials</h3><p>Useful products for farming needs.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="about-grid">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" alt="Grocery store">
+<div>
+<div class="heading"><h2>About Our Store</h2><p>Your neighbourhood shopping destination.</p></div>
+<p>Welcome to Choudhary General Store! We aim to make everyday shopping simple and convenient. Browse our catalogue, choose your products and contact us for your shopping needs.</p>
+<a href="#contact" class="btn green">Contact Us</a>
+</div>
+</div>
+</section>
+
+<section class="contact-section" id="contact">
+<div class="section">
+<div class="heading"><h2>Contact Us</h2><p>We would be happy to hear from you!</p></div>
+<div class="contact-grid">
+<div class="contact-card"><h3>Our Address</h3><p>Choudhary General Store<br>Bhagwan Singh Colony,<br>Village - Jatwara,<br>Tehsil - Lakshmangarh,<br>District - Alwar, Rajasthan, India.</p></div>
+<div class="contact-card"><h3>Phone & WhatsApp</h3><p>Phone: <a href="tel:+919799894532">+91 97998 94532</a><br><br><a href="https://wa.me/919799894532" target="_blank">Chat with us on WhatsApp</a></p></div>
+</div>
+</div>
+</section>
+
+<footer>
+<h2>Choudhary General Store</h2>
+<p>Your Neighbourhood Store</p>
+<p>© 2026 Choudhary General Store. All rights reserved.</p>
+</footer>
+
+<div class="cart-bar" id="cartBar">
+<div class="cart-details"><strong id="cartCount">0 items</strong><br>Your shopping list</div>
+<button onclick="sendOrder()">Order on WhatsApp →</button>
+</div>
+<a class="whatsapp-float" href="https://wa.me/919799894532" target="_blank" aria-label="WhatsApp">✆</a>
+
+<script>
+// Exactly 15 sample products requested by the store owner.
+// Each item has its own real product photograph hosted by a retailer/product site.
+const products = [
+  { id: 1, name: "Atta (Wheat Flour)", category: "Staples", image: "https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Ch_600/NI_CATALOG/IMAGES/ciw/2025/12/16/103a20e9-b3d6-42cc-95ad-7071d8d33060_3ABVY116ZJ_MN_15122025.png" },
+  { id: 2, name: "Rice", category: "Staples", image: "https://www.bbassets.com/media/uploads/p/l/900460117_2-haltnew-sona-masoori-rice.jpg" },
+  { id: 3, name: "Pulses and Dal", category: "Staples", image: "https://cdn.grofers.com/da/cms-assets/cms/product/527cda0f-0172-4819-9781-98ff87b08836.jpg" },
+  { id: 4, name: "Cooking Oil & Ghee", category: "Staples", image: "https://dbimehz2m8qdt.cloudfront.net/uploads/all/i2xlVRVF2NfS2QLoNPXxd4IZvOtCUMNJcVInRThE.jpg" },
+  { id: 5, name: "Sugar", category: "Staples", image: "https://sumangrocery.in/public/uploads/media/Gzw24PJ3esEypcUZGPIOf2vHuGtlBunYSuSFTtgq.jpg" },
+  { id: 6, name: "Salt", category: "Staples", image: "https://asset20.ckassets.com/blog/wp-content/uploads/sites/5/2021/12/2-6-1024x512.jpg" },
+  { id: 7, name: "Tea & Coffee", category: "Tea & Spices", image: "https://image.cdn.shpy.in/359150/SKU-0337_0-1727861759977.jpg?format=webp&width=600" },
+  { id: 8, name: "Spices & Masalas", category: "Tea & Spices", image: "https://services.kpnfresh.com/media/v1/products/images/1338d78c-c4f2-4061-99d6-f3f3e8bbf470/annapoorna-gram-masala-.webp?c_type=C1" },
+  { id: 9, name: "Biscuits & Snacks", category: "Snacks & Convenience", image: "https://img.clevup.in/491789/namkeenbuiscuitschips-1771326931569.png?format=webp" },
+  { id: 10, name: "Instant Noodles", category: "Snacks & Convenience", image: "https://storage.googleapis.com/shy-pub/285171/SKU-0143_0-1756131538183.jpg" },
+  { id: 11, name: "Milk & Dairy", category: "Dairy & Bakery", image: "https://www.bbassets.com/media/uploads/p/l/40147030_4-mother-dairy-cow-milk.jpg" },
+  { id: 12, name: "Bread & Bakery", category: "Dairy & Bakery", image: "https://cdn.grofers.com/app/images/products/sliding_image/425751a.jpg?ts=1690814939" },
+  { id: 13, name: "Bath Soap & Shampoo", category: "Personal Care", image: "https://www.jiomart.com/images/product/original/rvw6awu7ri/caret-organic-aloevera-neem-conditioning-shampoo-300ml-and-kojic-vitamin-c-soap-75g-product-images-orvw6awu7ri-p596811461-0-202212310103.png?im=Resize%3D%28420%2C420%29" },
+  { id: 14, name: "Toothpaste", category: "Personal Care", image: "https://aniportalimages.s3.amazonaws.com/media/details/colgatejjjj2021090108220220210901082749.jpg" },
+  { id: 15, name: "Detergent & Dishwash", category: "Household Cleaning", image: "https://www.ebc.com/upload/default/20260515/abdf16aa67ee01a952c4d8744ea6d185.jpg" }
+];
+
+let selectedCategory = "All";
+let cart = {};
+let visibleCount = 15;
+const categories = ["All", ...new Set(products.map(product => product.category))];
+
+function imageURL(product) {
+  return product.image;
+}
+
+function productImageFallback(img, productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+  img.onerror = null;
+  const safeName = product.name.replace(/[&<>]/g, " ");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500"><rect width="500" height="500" fill="#eaf7ef"/><circle cx="250" cy="190" r="105" fill="#ffffff"/><path d="M180 210h140v105H180z" rx="12" fill="#16834b" opacity=".14"/><text x="250" y="230" text-anchor="middle" font-family="Arial" font-size="58" fill="#105c37">🛒</text><text x="250" y="365" text-anchor="middle" font-family="Arial" font-size="25" font-weight="700" fill="#105c37">${safeName}</text><text x="250" y="405" text-anchor="middle" font-family="Arial" font-size="17" fill="#68756c">Choudhary General Store</text></svg>`;
+  img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function buildCategories() {
+  document.getElementById("categoryList").innerHTML = categories.map(category =>
+    `<button class="category-btn ${category === "All" ? "active" : ""}" onclick="filterCategory('${category}',this)">${category}</button>`
+  ).join("");
+}
+
+function renderProducts(reset = false) {
+  if (reset) visibleCount = 15;
+
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+
+  let filtered = products.filter(p =>
+    (selectedCategory === "All" || p.category === selectedCategory) &&
+    (p.name.toLowerCase().includes(search) || p.category.toLowerCase().includes(search))
+  );
+
+  if (sort === "az") filtered.sort((a,b)=>a.name.localeCompare(b.name));
+  if (sort === "za") filtered.sort((a,b)=>b.name.localeCompare(a.name));
+
+  const shown = filtered.slice(0, visibleCount);
+
+  document.getElementById("shopCount").textContent =
+    `Showing ${shown.length} of ${filtered.length} matching products • ${products.length} sample products`;
+
+  const grid = document.getElementById("productGrid");
+
+  if (!shown.length) {
+    grid.innerHTML = '<div class="empty">No products found. Try another search.</div>';
+  } else {
+    grid.innerHTML = shown.map(p => {
+      const qty = cart[p.id] || 0;
+      return `
+        <article class="product-card">
+          <img src="${imageURL(p)}" alt="${p.name} product photograph" loading="lazy" onerror="productImageFallback(this, ${p.id})">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p>${p.category}</p>
+            <span class="price">Price on enquiry</span>
+            <button class="add-btn" onclick="addProduct(${p.id})">${qty ? "Added ("+qty+")" : "+ ADD"}</button>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  document.getElementById("loadMore").style.display =
+    visibleCount < filtered.length ? "inline-block" : "none";
+}
+
+function loadMore() {
+  visibleCount += 15;
+  renderProducts();
+}
+
+function filterCategory(category, button) {
+  selectedCategory = category;
+  visibleCount = 15;
+  document.querySelectorAll(".category-btn").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
+
+function addProduct(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCart();
+  renderProducts();
+}
+
+function updateCart() {
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById("cartCount").textContent = `${count} item${count===1?"":"s"} selected`;
+  document.getElementById("cartBar").style.display = count ? "flex" : "none";
+}
+
+function sendOrder() {
+  const selected = products.filter(p=>cart[p.id]);
+  if (!selected.length) return;
+
+  const lines = selected.map(p => `${p.name} (${p.category}) x ${cart[p.id]}`);
+  const message = "Hello Choudhary General Store! I would like to enquire about these products:\n\n" +
+    lines.join("\n") +
+    "\n\nPlease confirm availability and prices. Thank you!";
+
+  window.open("https://wa.me/919799894532?text="+encodeURIComponent(message),"_blank");
+}
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+  a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("show"));
+});
+
+buildCategories();
+renderProducts();
+</script>
+</body>
+</html>
